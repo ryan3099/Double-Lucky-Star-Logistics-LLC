@@ -1,67 +1,153 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Double Lucky Star Logistics LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+    :root{
+      --bg:#1a1a1a;
+      --panel:#2a2a2a;
+      --text:#f5f5f5;
+      --muted:#bbbbbb;
+      --yellow:#facc15;
+      --red:#dc2626;
+      --max:1200px;
     }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
-    }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    h1, h2 {
-      color: #003366;
-    }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+    a{text-decoration:none;color:inherit}
+    .container{max-width:var(--max);margin:0 auto;padding:24px}
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);}
+    .nav-wrap{display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:900;font-size:20px;background:linear-gradient(120deg,var(--yellow),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .menu{display:flex;gap:18px}
+    .menu a{opacity:.9}
+    .menu a:hover{opacity:1}
+    /* HERO */
+    .hero{min-height:85vh;display:grid;align-items:center;
+      background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.6)),
+      url('https://www.frigeriocarrelli.it/wp-content/uploads/2018/08/Stoccatori-axia-4.jpg') center/cover no-repeat;}
+    .hero-inner{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+    .h1{font-size:clamp(28px,5vw,56px);font-weight:900;line-height:1.2;color:var(--yellow)}
+    .lead{color:var(--muted);font-size:clamp(14px,2vw,18px)}
+    .cta{display:inline-block;margin-top:15px;padding:12px 20px;border-radius:8px;font-weight:700;
+      background:linear-gradient(120deg,var(--yellow),var(--red));color:#111;box-shadow:0 8px 20px rgba(0,0,0,.5);}
+    .cta:hover{opacity:.9}
+    .hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:18px}
+    /* GRID */
+    section{padding:68px 0}
+    .section-title{font-size:28px;font-weight:900;margin:0 0 10px;background:linear-gradient(120deg,var(--yellow),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+    .shot{overflow:hidden;border-radius:14px}
+    .shot img{width:100%;height:100%;object-fit:cover;transition:.4s}
+    .shot:hover img{transform:scale(1.05)}
+    /* ABOUT */
+    .about{background:var(--panel)}
+    /* SERVICES */
+    .coming{background:#3a3a3a;text-align:center}
+    .coming h2{font-size:clamp(22px,3vw,34px);font-weight:900;margin-bottom:10px;background:linear-gradient(120deg,var(--yellow),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .coming p{color:#fcd34d}
+    /* CONTACT */
+    .contact{background:var(--panel)}
+    .contact-grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+    .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px}
+    .list{list-style:none;padding:0;margin:0}
+    .list li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+    iframe{width:100%;height:340px;border:0;border-radius:14px}
+    footer{padding:28px 0;text-align:center;color:var(--yellow);border-top:1px solid rgba(255,255,255,.15)}
+    @media(max-width:960px){.hero-inner{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+    @media(max-width:640px){.menu{display:none}.grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-wrap">
+      <div class="brand">Double Lucky Star Logistics</div>
+      <nav class="menu">
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h1 class="h1">Efficient Logistics, Powered by Reliability</h1>
+        <p class="lead">Double Lucky Star Logistics LLC delivers reliable logistics solutions tailored to your business needs with speed and trust.</p>
+        <a class="cta" href="#services">Explore Services</a>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin:0 0 8px;font-weight:900;color:var(--yellow)">Domain: Logistics</h3>
+        <p class="muted">We provide transport, warehousing, and supply chain management with dedication and precision.</p>
+      </div>
+    </div>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <div class="grid">
+        <figure class="shot"><img src="https://tdscrimea.ru/wp-content/uploads/2022/07/%D0%A1%D0%B0%D0%BC%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9-%D1%88%D1%82%D0%B0%D0%B1%D0%B5%D0%BB%D0%B5%D1%80-NOBLELIFT-PSE12N-4.jpg" alt="Logistics equipment 1"></figure>
+        <figure class="shot"><img src="https://cdn.shopify.com/s/files/1/0421/4020/5221/files/service4_1024x1024.jpg?v=1597225895" alt="Logistics service"></figure>
+        <figure class="shot"><img src="https://tdscrimea.ru/wp-content/uploads/2022/07/%D0%A1%D0%B0%D0%BC%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9-%D1%88%D1%82%D0%B0%D0%B1%D0%B5%D0%BB%D0%B5%D1%80-NOBLELIFT-PSE12N-3.jpg" alt="Logistics equipment 2"></figure>
+        <figure class="shot"><img src="https://www.frigeriocarrelli.it/wp-content/uploads/2018/08/Stoccatori-axia-4.jpg" alt="Warehouse logistics"></figure>
+      </div>
+    </div>
+  </section>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <p>Double Lucky Star Logistics LLC specializes in providing efficient logistics solutions for businesses of all sizes. Our expertise covers warehousing, transportation, and supply chain management. With a strong focus on reliability and client satisfaction, we ensure smooth operations and timely deliveries.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="coming">
+    <div class="container">
+      <h2>Services Coming Soon</h2>
+      <p>Stay tuned as we prepare to launch tailored logistics services and online tools designed to streamline your supply chain.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <ul class="list">
+            <li><strong>Company:</strong> Double Lucky Star Logistics LLC</li>
+            <li><strong>Email:</strong> <a href="mailto:contact@luckystarlogis.shop">contact@luckystarlogis.shop</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+19378076043">+1 937 807 6043</a></li>
+            <li><strong>Address:</strong> Dixon Landing Road, SPC 175, Milpitas, 95035</li>
+          </ul>
+        </div>
+        <div class="card">
+          <iframe src="https://www.google.com/maps?q=Dixon+Landing+Road,+Milpitas+95035&output=embed"></iframe>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    © <span id="year"></span> Double Lucky Star Logistics LLC — All rights reserved.
   </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
